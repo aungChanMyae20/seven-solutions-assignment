@@ -1,6 +1,6 @@
 import { NavTabs } from "./components/NavTabs";
 import { FeedbackForm } from "./features/feedback/FeedbackForm";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/react"
 import './App.css';
 
 function App() {
