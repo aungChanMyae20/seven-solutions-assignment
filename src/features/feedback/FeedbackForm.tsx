@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useFeedBack, useFetchFeedbacks } from "./feedback.hooks";
 import "./FeedbackForm.css";
 
@@ -9,25 +9,18 @@ export const FeedbackForm = () => {
     const [activeTab, setActiveTab] = useState<"form" | "feedbacks">("form");
 
     const { send, loading, success, error } = useFeedBack();
-    const { feedbacks, loading: feedbacksLoading, error: feedbacksError, fetch: fetchFeedbacks } = useFetchFeedbacks();
-
-    useEffect(() => {
-        if (activeTab === "feedbacks") {
-            fetchFeedbacks();
-        }
-    }, [activeTab]);
-
-    useEffect(() => {
-        if (success) {
-            fetchFeedbacks();
-        }
-    }, [success]);
+    const {
+        feedbacks,
+        loading: feedbacksLoading,
+        error: feedbacksError,
+        realtimeError,
+    } = useFetchFeedbacks(isOpen && activeTab === "feedbacks");
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        await send(message, email);
+        const submitted = await send(message, email);
 
-        if (!error) {
+        if (submitted) {
             setMessage("");
             setEmail("");
         }
@@ -113,11 +106,12 @@ export const FeedbackForm = () => {
                             <div className="feedback-list">
                                 {feedbacksLoading && <div className="feedback-loading">Loading feedbacks...</div>}
                                 {feedbacksError && <div className="feedback-error">{feedbacksError}</div>}
+                                {realtimeError && <div className="feedback-error">{realtimeError}</div>}
                                 {!feedbacksLoading && feedbacks.length === 0 && (
                                     <div className="feedback-empty">No feedbacks yet</div>
                                 )}
-                                {feedbacks.map((fb, index) => (
-                                    <div key={index} className="feedback-item">
+                                {feedbacks.map((fb) => (
+                                    <div key={fb.id} className="feedback-item">
                                         <div className="feedback-item-header">
                                             <span className="feedback-item-username">{fb.username}</span>
                                         </div>

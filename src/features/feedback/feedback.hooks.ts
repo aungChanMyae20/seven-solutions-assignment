@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { submitFeedback, fetchFeedbacks } from "./feedback.api";
 import type { Feedback } from "./feedback.types";
+import { supabase } from "../../utils/supabase";
 
 export const useFeedBack = () => {
     const [loading, setLoading] = useState(false);
@@ -9,8 +10,9 @@ export const useFeedBack = () => {
 
     const send = async (message: string, email?: string) => {
         if (!message.trim()) {
-            setError("Message cannot be empty");
-            return;
+            setSuccess(false);
+            setError("Please enter a message before sending.");
+            return false;
         }
 
         try {
@@ -20,8 +22,11 @@ export const useFeedBack = () => {
 
             await submitFeedback({ message, email: email || "anonymous" });
             setSuccess(true);
+            return true;
         } catch (err) {
-            setError((err as Error).message);
+            console.error("Failed to submit feedback:", err);
+            setError("We couldn't send your feedback. Please try again.");
+            return false;
         } finally {
             setLoading(false);
         }
@@ -30,23 +35,72 @@ export const useFeedBack = () => {
     return { loading, success, error, send };
 }
 
-export const useFetchFeedbacks = () => {
+export const useFetchFeedbacks = (enabled: boolean) => {
     const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [realtimeError, setRealtimeError] = useState<string | null>(null);
+    const requestId = useRef(0);
 
-    const fetch = async () => {
+    const fetch = useCallback(async (isActive: () => boolean = () => true) => {
+        const currentRequestId = ++requestId.current;
         try {
             setLoading(true);
             setError(null);
             const data = await fetchFeedbacks();
-            setFeedbacks(data);
+            if (isActive() && currentRequestId === requestId.current) {
+                setFeedbacks(data);
+            }
         } catch (err) {
-            setError((err as Error).message);
+            if (isActive() && currentRequestId === requestId.current) {
+                console.error("Failed to load feedback:", err);
+                setError("We couldn't load feedback right now. Please try again later.");
+            }
         } finally {
-            setLoading(false);
+            if (isActive() && currentRequestId === requestId.current) {
+                setLoading(false);
+            }
         }
-    }
+    }, []);
 
-    return { feedbacks, loading, error, fetch };
+    useEffect(() => {
+        if (!enabled) return;
+
+        let isActive = true;
+        const channel = supabase
+            .channel("feedback-list", {
+                config: {
+                    postgres_changes_options: { wait: true },
+                },
+            })
+            .on(
+                "postgres_changes",
+                {
+                    event: "INSERT",
+                    schema: "public",
+                    table: "feedback",
+                },
+                () => {
+                    if (isActive) void fetch(() => isActive);
+                },
+            )
+            .subscribe((status) => {
+                if (!isActive) return;
+
+                if (status === "SUBSCRIBED") {
+                    setRealtimeError(null);
+                    void fetch(() => isActive);
+                } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+                    setRealtimeError("Live updates are temporarily unavailable.");
+                    void fetch(() => isActive);
+                }
+            });
+
+        return () => {
+            isActive = false;
+            void supabase.removeChannel(channel);
+        };
+    }, [enabled, fetch]);
+
+    return { feedbacks, loading, error, realtimeError };
 }

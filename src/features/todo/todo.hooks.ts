@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { TodoItem } from "./todo.types";
 
 export const useTodo = (initial: TodoItem[]) => {
@@ -6,6 +6,11 @@ export const useTodo = (initial: TodoItem[]) => {
     const [fruits, setFruits] = useState<TodoItem[]>([]);
     const [vegetables, setVegetables] = useState<TodoItem[]>([]);
     const timer = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+
+    useEffect(() => () => {
+        Object.values(timer.current).forEach(clearTimeout);
+        timer.current = {};
+    }, []);
 
     const moveToColumn = (item: TodoItem) => {
         setMain(prev => prev.filter(i => i.id !== item.id));

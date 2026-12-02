@@ -1,18 +1,33 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { fetchUsers } from '../../features/users/users.api';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe('fetchUsers', () => {
   it('returns users on success', async () => {
     const mockResponse = {
-      users: [{ firstName: 'John' }],
+      users: [{
+        firstName: 'John',
+        lastName: 'Doe',
+        age: 30,
+        gender: 'male',
+        hair: { color: 'Black' },
+        address: { postalCode: '111' },
+        company: { department: 'IT' },
+      }],
     };
 
-    globalThis.fetch = vi.fn(() =>
-      Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve(mockResponse),
-      })
-    ) as any;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify(mockResponse), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      ),
+    );
 
     const data = await fetchUsers();
 
@@ -20,12 +35,25 @@ describe('fetchUsers', () => {
   });
 
   it('throws error on failure', async () => {
-    globalThis.fetch = vi.fn(() =>
-      Promise.resolve({
-        ok: false,
-      })
-    ) as any;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response(null, { status: 500 })),
+    );
 
     await expect(fetchUsers()).rejects.toThrow();
+  });
+
+  it('rejects malformed user data', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        new Response(JSON.stringify({ users: [{ firstName: 'John' }] }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+      ),
+    );
+
+    await expect(fetchUsers()).rejects.toThrow('Users API returned an invalid response.');
   });
 });
