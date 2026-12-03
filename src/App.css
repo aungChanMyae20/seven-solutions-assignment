@@ -8,6 +8,41 @@
   animation: countdown 5s linear forwards;
 }
 
+.todo-board {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 150px);
+  min-height: 0;
+}
+
+.todo-board-secondary-row {
+  flex: 1;
+  min-height: 0;
+}
+
+.todo-main-column {
+  flex: 0 0 auto;
+}
+
+.todo-main-items {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  grid-template-rows: repeat(2, 46px);
+}
+
+.todo-secondary-column {
+  min-height: 0;
+}
+
+.todo-secondary-panel {
+  min-height: 0;
+}
+
+.todo-secondary-items {
+  min-height: 0;
+}
+
 @keyframes countdown {
   from { width: 100%; }
   to { width: 0%; }

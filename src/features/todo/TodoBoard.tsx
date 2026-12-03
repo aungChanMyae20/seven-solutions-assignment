@@ -7,8 +7,8 @@ export const TodoBoard = () => {
     const { main, fruits, vegetables, moveToColumn, moveBackToMain } = useTodo(initialData);
 
     return (
-        <Container className="mt-4">
-            <Row className="gap-3">
+        <Container className="todo-board mt-4">
+            <Row>
                 <Column 
                     title="Main"
                     items={main}
@@ -16,6 +16,8 @@ export const TodoBoard = () => {
                     variant="outline-primary"
                     isMain={true}
                 />
+            </Row>
+            <Row className="todo-board-secondary-row mt-3 gx-3">
                 <Column
                     title="Fruits"
                     items={fruits}

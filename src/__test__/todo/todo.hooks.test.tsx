@@ -21,4 +21,17 @@ describe("useTodo", () => {
 
         expect(vi.getTimerCount()).toBe(0);
     });
+
+    it("returns moved items to Main when their timer expires", () => {
+        vi.useFakeTimers();
+        const { result } = renderHook(() => useTodo([item]));
+
+        act(() => result.current.moveToColumn(item));
+        expect(result.current.main).toEqual([]);
+        expect(result.current.fruits).toEqual([item]);
+
+        act(() => vi.advanceTimersByTime(5000));
+        expect(result.current.main).toEqual([item]);
+        expect(result.current.fruits).toEqual([]);
+    });
 });
