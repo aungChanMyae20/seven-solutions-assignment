@@ -13,6 +13,9 @@
   flex-direction: column;
   height: calc(100dvh - 150px);
   min-height: 0;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
 }
 
 .todo-board-secondary-row {
@@ -46,4 +49,36 @@
 @keyframes countdown {
   from { width: 100%; }
   to { width: 0%; }
+}
+
+.users-wrapper {
+  display: flex;
+  height: calc(100dvh - 90px);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+}
+
+.users-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.users-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex-shrink: 0;
+  background-color: var(--bs-body-bg, #fff);
+}
+
+.users-cards {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }

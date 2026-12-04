@@ -7,7 +7,7 @@ export const TodoBoard = () => {
     const { main, fruits, vegetables, moveToColumn, moveBackToMain } = useTodo(initialData);
 
     return (
-        <Container className="todo-board mt-4">
+        <Container className="todo-board py-3">
             <Row>
                 <Column 
                     title="Main"

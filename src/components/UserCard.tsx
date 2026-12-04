@@ -1,33 +1,17 @@
-import { Button, ButtonGroup, Card, Col, Row } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 import type { Department } from "../features/users/users.types";
-import { useState } from "react";
 
 interface Props {
     title: string;
     department: Department;
+    showPretty: boolean;
 }
 
-export const UserCard = ({ title, department }: Props) => {
-    const [showPretty, setShowPretty] = useState(true);
-
+export const UserCard = ({ title, department, showPretty }: Props) => {
     return (
         <Card className="mb-3">
             <Card.Header>
-                <Row className="justify-content-between">
-                    <Col>
-                        <h5>{title}</h5>
-                    </Col>
-                    <Col>
-                        <ButtonGroup className="float-end">
-                            <Button disabled={showPretty} variant="outline-primary" size="sm" onClick={() => setShowPretty(true)}>
-                                Format
-                            </Button>
-                            <Button disabled={!showPretty} variant="outline-primary" size="sm" onClick={() => setShowPretty(false)}>
-                                Raw
-                            </Button>
-                        </ButtonGroup>
-                    </Col>
-                </Row>
+                <h5>{title}</h5>
             </Card.Header>
             <Card.Body>
                 {showPretty ? (
@@ -60,7 +44,7 @@ export const UserCard = ({ title, department }: Props) => {
                 (
                     <pre>
                         <code>
-                            {JSON.stringify(department, null, 2)}
+                            {JSON.stringify({[title]: department}, null, 2)}
                         </code>
                     </pre>
                 )

@@ -28,6 +28,41 @@
     transform: scale(0.95);
 }
 
+.github-floating-btn {
+    position: fixed;
+    right: 112px;
+    bottom: 19px;
+    z-index: 999;
+    display: flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    background-color: white;
+    color: #08060d;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.github-floating-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.github-floating-btn:hover {
+    color: #08060d;
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.github-floating-btn:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+}
+
 .feedback-backdrop {
     position: fixed;
     inset: 0;

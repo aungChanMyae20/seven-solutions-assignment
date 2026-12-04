@@ -28,6 +28,19 @@ export const FeedbackForm = () => {
 
     return (
         <>
+            <a
+                className="github-floating-btn"
+                href="https://github.com/aungChanMyae20/seven-solutions-assignment"
+                aria-label="GitHub"
+                title="GitHub"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 19 19">
+                    <use href="/icons.svg#github-icon" />
+                </svg>
+            </a>
+
             <button
                 className="feedback-floating-btn"
                 onClick={() => setIsOpen(!isOpen)}

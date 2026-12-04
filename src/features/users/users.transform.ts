@@ -27,7 +27,7 @@ export const groupByDepartment = (
         const color = user.hair.color;
         group.hair[color] = (group.hair[color] || 0) + 1;
 
-        const key = `${user.firstName} ${user.lastName}`;
+        const key = `${user.firstName}${user.lastName}`;
         group.addressUser[key] = user.address.postalCode;
 
         const ageRange = ageRanges.get(dept);

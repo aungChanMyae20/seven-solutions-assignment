@@ -33,6 +33,14 @@ describe("FeedbackForm", () => {
         vi.mocked(fetchFeedbacks).mockResolvedValue([]);
     });
 
+    it("renders a floating GitHub link with an empty href", () => {
+        render(<FeedbackForm />);
+
+        const link = screen.getByTitle("GitHub");
+        expect(link.tagName).toBe("A");
+        expect(link).toHaveAttribute("href", "");
+    });
+
     it("keeps the form values when submission fails", async () => {
         vi.mocked(submitFeedback).mockRejectedValueOnce(new Error("Network error"));
         vi.spyOn(console, "error").mockImplementation(() => {});
