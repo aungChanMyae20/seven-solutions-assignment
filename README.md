@@ -1,4 +1,4 @@
-# 7 Solutions — Frontend Developer Showcase
+# 7 Solutions — Application Assignment
 
 An interactive React application built to demonstrate practical front-end skills: stateful UI, data transformation, responsive layouts, testable logic, and a Supabase-backed feedback flow.
 
