@@ -57,7 +57,7 @@ describe('groupByDepartment', () => {
   it('creates address mapping', () => {
     const result = groupByDepartment(mockUsers);
 
-    expect(result.IT.addressUser['JohnDoe']).toBe('111');
+    expect(result.IT.addressUser['John Doe']).toBe('111');
   });
 
   it('calculates age range correctly', () => {

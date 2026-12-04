@@ -28,12 +28,24 @@
     transform: scale(0.95);
 }
 
+.feedback-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 998;
+    padding: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
 .feedback-chatbox {
     position: fixed;
     bottom: 90px;
     right: 20px;
     width: 350px;
-    max-height: 600px;
+    height: 505px;
+    max-height: calc(100vh - 110px);
     background-color: white;
     border-radius: 12px;
     box-shadow: 0 5px 40px rgba(0, 0, 0, 0.16);
@@ -124,7 +136,11 @@
 
 /* Content Area */
 .feedback-content {
+    position: relative;
     flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     overflow-y: auto;
     padding: 16px;
 }
@@ -134,6 +150,9 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .feedback-form-group {
@@ -184,6 +203,20 @@
     border: 1px solid #c3e6cb;
 }
 
+.feedback-form-status {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    z-index: 1;
+    width: max-content;
+    max-width: calc(100% - 16px);
+    padding: 6px 10px;
+    font-size: 12px;
+    text-align: center;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
 .feedback-submit-btn {
     padding: 8px 12px;
     background-color: #007bff;
@@ -210,7 +243,8 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    max-height: 500px;
+    flex: 1;
+    min-height: 0;
     overflow-y: auto;
 }
 
@@ -251,23 +285,27 @@
 
 /* Scrollbar Styling */
 .feedback-list::-webkit-scrollbar,
-.feedback-content::-webkit-scrollbar {
+.feedback-content::-webkit-scrollbar,
+.feedback-form::-webkit-scrollbar {
     width: 6px;
 }
 
 .feedback-list::-webkit-scrollbar-track,
-.feedback-content::-webkit-scrollbar-track {
+.feedback-content::-webkit-scrollbar-track,
+.feedback-form::-webkit-scrollbar-track {
     background: transparent;
 }
 
 .feedback-list::-webkit-scrollbar-thumb,
-.feedback-content::-webkit-scrollbar-thumb {
+.feedback-content::-webkit-scrollbar-thumb,
+.feedback-form::-webkit-scrollbar-thumb {
     background-color: #ddd;
     border-radius: 3px;
 }
 
 .feedback-list::-webkit-scrollbar-thumb:hover,
-.feedback-content::-webkit-scrollbar-thumb:hover {
+.feedback-content::-webkit-scrollbar-thumb:hover,
+.feedback-form::-webkit-scrollbar-thumb:hover {
     background-color: #999;
 }
 
@@ -275,6 +313,7 @@
 @media (max-width: 576px) {
     .feedback-chatbox {
         width: calc(100% - 40px);
+        height: 80vh;
         max-height: 80vh;
         bottom: auto;
         top: 50%;

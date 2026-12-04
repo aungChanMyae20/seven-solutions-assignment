@@ -4,7 +4,7 @@ export const groupByDepartment = (
     users: User[]
 ): Record<string, Department> => {
     const result: Record<string, Department> = {};
-    const ageMap: Record<string, number[]> = {};
+    const ageRanges = new Map<string, { min: number; max: number }>();
 
     for (const user of users) {
         const dept = user.company.department;
@@ -17,7 +17,6 @@ export const groupByDepartment = (
                 hair: {},
                 addressUser: {}
             };
-            ageMap[dept] = [];
         }
 
         const group = result[dept];
@@ -28,17 +27,19 @@ export const groupByDepartment = (
         const color = user.hair.color;
         group.hair[color] = (group.hair[color] || 0) + 1;
 
-        const key = `${user.firstName}${user.lastName}`;
+        const key = `${user.firstName} ${user.lastName}`;
         group.addressUser[key] = user.address.postalCode;
 
-        ageMap[dept].push(user.age);
+        const ageRange = ageRanges.get(dept);
+        if (ageRange) {
+            ageRange.min = Math.min(ageRange.min, user.age);
+            ageRange.max = Math.max(ageRange.max, user.age);
+        } else {
+            ageRanges.set(dept, { min: user.age, max: user.age });
+        }
     }
 
-    for (const dept in result) {
-        const ages = ageMap[dept];
-        const min = Math.min(...ages);
-        const max = Math.max(...ages);
-
+    for (const [dept, { min, max }] of ageRanges) {
         result[dept].ageRange = `${min}-${max}`;
     }
 
